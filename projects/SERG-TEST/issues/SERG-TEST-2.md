@@ -2,7 +2,7 @@
 
 # SERG-TEST-2: Check PS
 
-- Статус: in_review
+- Статус: done
 - Приоритет: none
 - Исполнитель: Claude-opus-5-6
 - Создал: serg, 2026-12-27 10:24 UTC

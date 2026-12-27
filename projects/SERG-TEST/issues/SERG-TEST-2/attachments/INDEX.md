@@ -4,5 +4,5 @@
 
 | Файл | Размер, байт | SHA-256 | Статус |
 |---|---|---|---|
-| Heimweg_logo.png | 115315 | 0f7a088f4d5ea1740a717afc80319cc4e7f95a16bc7cc3f149525a9e770da0c3 | скопирован |
-| Heimweg_logo.psd | 1706644 | b4bc0a32db90774153495fcab9f108c20fd1f465216052f46df16492fedbf4b8 | скопирован |
+| Heimweg_logo.png | 115315 | — | скопирован |
+| Heimweg_logo.psd | 1706644 | — | скопирован |
