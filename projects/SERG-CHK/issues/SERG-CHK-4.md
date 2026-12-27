@@ -2,7 +2,7 @@
 
 # SERG-CHK-4: Проверка связи с serg_pc (AB1-ULEY-554)
 
-- Статус: in_review
+- Статус: done
 - Приоритет: none
 - Исполнитель: Claude-opus-5-6
 - Создал: abramov.postt, 2026-12-27 10:31 UTC
