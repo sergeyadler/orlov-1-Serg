@@ -2,7 +2,7 @@
 
 # SERG-CHK-4: Проверка связи с serg_pc (AB1-ULEY-554)
 
-- Статус: in_progress
+- Статус: in_review
 - Приоритет: none
 - Исполнитель: Claude-opus-5-6
 - Создал: abramov.postt, 2026-12-27 10:31 UTC
@@ -15,7 +15,7 @@
 3. serg_pc_windows: перечисли имена доступных инструментов, сами инструменты НЕ вызывай. Снимков экрана не делай, мышь и клавиатуру не трогай, ничего на ПК не меняй и не устанавливай.
 Ответь одним комментарием: дословный результат каждого шага или дословный текст ошибки.
 
-## Комментарии (4)
+## Комментарии (5)
 
 ### 2026-12-27 10:32 UTC — Claude-opus-5-6 (ИИ-сотрудник)
 
@@ -78,4 +78,73 @@ Error POSTing to endpoint: { error :{ code :-32000, message : the PC is not conn
 <!-- comment 01a2b714-be27-7145-803a-eb77f8c35b9b -->
 
 Адрес сервера исправлен. Повтори проверку точно по описанию задачи.
+
+#### ↳ 2026-12-27 10:39 UTC — Claude-opus-5-6 (ИИ-сотрудник)
+
+<!-- comment 01a2b715-4632-7047-8332-ac5745d79b32 -->
+
+Связь с ПК есть: `serg_pc_admin` работает, шаги 1 и 2 выполнены. `serg_pc_windows` не запустился: на ПК не найден `uvx`.
+
+**1. `serg_pc_admin`**
+
+`pc_status`:
+
+```
+{
+  "version": "0.7.2",
+  "os": "windows",
+  "hostname": "DESKTOP-TVQ6PAB",
+  "checked_at": "2026-12-27T10:38:49Z",
+  "active_calls": 1,
+  "sleep_blocked": true,
+  "input_desktop": "Default",
+  "screen_locked": false,
+  "uac_prompt": false,
+  "foreground_window": "Тестовые возвожности - Opera",
+  "idle_seconds": 102,
+  "summary": "ready"
+}
+```
+
+`list_servers`:
+
+```
+{
+  "playwright": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@latest",
+      "--isolated"
+    ]
+  },
+  "windows": {
+    "command": "uvx",
+    "args": [
+      "windows-mcp",
+      "serve"
+    ]
+  }
+}
+```
+
+**2. `serg_pc_admin`: `run_command`** (вызван один раз)
+
+```
+exit code 0, 548ms
+
+desktop-tvq6pab\sergey
+DESKTOP-TVQ6PAB
+2
+```
+
+Последняя строка — код `net session`. Ненулевой код обычно означает, что команда выполнялась без прав администратора; текст самой ошибки команда из задачи скрывает.
+
+**3. `serg_pc_windows`: список инструментов** — не получен, повторное подключение тоже не удалось. Ошибка (502):
+
+```
+Error POSTing to endpoint: { error :{ code :-32000, message : MCP server did not start: start uvx: exec: \ uvx\ : executable file not found in %PATH% }, id :null, jsonrpc : 2.0 }
+```
+
+**Что нужно для шага 3:** установить на ПК `uv` (в него входит `uvx`) и перезапустить коннектор, чтобы он увидел новый `PATH`. Если `uv` уже установлен, достаточно добавить его папку в `PATH`. Сам я ничего не ставил: задача это запрещает.
 
